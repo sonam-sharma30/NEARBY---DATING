@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby Chat - Find Matches Close By</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-heart"></i>
+            <h1>Nearby Chat</h1>
+        </div>
+        
+        <div class="step-container" id="step1">
+            <div class="step-header">
+                <h2>Let's get started</h2>
+                <p>Create your profile to find matches nearby</p>
+            </div>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Username" maxlength="20">
+                <input type="number" id="age" placeholder="Age" min="18" max="80">
+            </div>
+            <button class="next-btn" onclick="nextStep(1)">
+                <span>Next</span> <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="step-container hidden" id="step2">
+            <div class="step-header">
+                <h2>Phone number</h2>
+                <p>We'll send you match notifications</p>
+            </div>
+            <div class="phone-input">
+                <div class="country-code">+91</div>
+                <input type="tel" id="phone" placeholder="Enter 10 digit number" maxlength="10">
+            </div>
+            <button class="next-btn" onclick="nextStep(2)">
+                <span>Next</span> <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="step-container hidden" id="step3">
+            <div class="step-header">
+                <h2>Tell us about you</h2>
+                <p>Help us find your perfect match</p>
+            </div>
+            <div class="gender-buttons">
+                <button class="gender-btn active" data-gender="male"><i class="fas fa-mars"></i> Male</button>
+                <button class="gender-btn" data-gender="female"><i class="fas fa-venus"></i> Female</button>
+            </div>
+            <div class="input-group">
+                <select id="state">
+                    <option value="">Select your state</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <button class="next-btn" onclick="nextStep(3)">
+                <span>Next</span> <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <div class="step-container hidden" id="step4">
+            <div class="step-header">
+                <h2>Location access</h2>
+                <p>Allow location to find matches within 5km</p>
+            </div>
+            <label class="location-consent">
+                <input type="checkbox" id="locationConsent">
+                <span class="checkmark"></span>
+                <span>I allow Nearby Chat to access my location for better matches</span>
+            </label>
+            <button class="next-btn" id="finalNext" onclick="nextStep(4)" disabled>
+                <span>Find Matches</span> <i class="fas fa-search"></i>
+            </button>
+        </div>
+
+        <div class="step-container hidden success" id="step5">
+            <div class="success-content">
+                <i class="fas fa-check-circle"></i>
+                <h2>Welcome to Nearby Chat!</h2>
+                <p>Your profile is ready. Matches will appear here.</p>
+                <div class="otp-demo">
+                    <p>Demo OTP: <span id="demoOtp">1234</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+      </html>
